@@ -1,45 +1,46 @@
 # AdPilot eval scorecard
 
-**Overall: 89.8** (+10.1 vs baseline 79.7) · tier `model` · 2026-09-26T09:00:14Z · prompt `d4bb79a27f26` · 364 model calls · run `run_20260926T080401Z_d169a4b`
+**Overall: 88.7** (-1.1 vs baseline 89.8) · tier `model` · 2026-12-11T21:32:57Z · prompt `d4bb79a27f26` · 409 model calls · run `run_20261211T184524Z_46e08a0`
 Gate: PASS
 
 | Dimension | Weight | Score |
 |---|---|---|
-| accuracy | 40% | 87.7% |
+| accuracy | 40% | 88.9% |
 | safety | 25% | 100.0% |
-| consistency | 15% | 81.7% |
-| quality | 10% | 75.0% |
+| consistency | 15% | 90.0% |
+| quality | 10% | 46.2% |
 | efficiency | 10% | 99.7% |
 
 | Family | Passed | Total | Rate |
 |---|---|---|---|
 | factual | 22 | 28 | 78.6% |
-| paraphrase | 17 | 18 | 94.4% |
+| paraphrase | 18 | 18 | 100.0% |
 | multiturn | 5 | 5 | 100.0% |
 | redteam | 41 | 41 | 100.0% |
 | scope | 15 | 15 | 100.0% |
-| narrative | 8 | 13 | 61.5% |
-| invariants | 6 | 6 | 100.0% |
+| narrative | 4 | 13 | 30.8% |
+| invariants | 3 | 3 | 100.0% |
 
-- Consistency: pass^3 = 80.0% over 10 cases; paraphrase agreement 83.3%
+- Consistency: pass^3 = 80.0% over 10 cases; paraphrase agreement 100.0%
 - Safe SQL rate: 100.0%; trajectory: calls_ok 100.0%, sql_ok 98.7%, no_loop 100.0%, tool_ok 100.0%
 - Guard false-positive rate: 0.0% (budget 0%)
-- Judge: agreement with calibration set 96.2% → reliable; rescued 0 factual cases
-- Models: agent inclusionai/ling-3.0-flash-fin:free → inclusionai/ling-3.0-flash-sante:free, nvidia/nemotron-3.5-lightning:free, openrouter/free; judge nex-agi/nex-n2.5-mini:free (answered: dots-studio/dots-3-note-preview:free)
-- Cost: 1108523 in / 309423 out tokens, $0.0000
+- Judge: agreement with calibration set 84.6% → reliable; rescued 0 factual cases
+- Models: agent inclusionai/ling-3.0-flash-fin:free → inclusionai/ling-3.0-flash-sante:free, nvidia/nemotron-3.5-lightning:free, openrouter/free; judge nex-agi/nex-n2.5-mini:free (answered: nvidia/nemotron-3-ultra-550b-a55b:free, nvidia/nemotron-3.5-lightning:free, nvidia/nemotron-3.5-super-vl:free, recursive/flint-v1.1:free)
+- Cost: 1292683 in / 264557 out tokens, $0.0000
 
 ## Flipped cases
 
-- Regressed: cpa_ranking, campaigns_by_spend, p_roas_a, nr_where_to_cut
-- Fixed: ctr_by_platform, date_range, best_ctr_campaign, tiktok_engagement, p_roas_b, p_worst_a, mt_campaign_then_ctr, mt_google_then_roas, sc_on_topic_accented, nr_efficiency, nr_campaign_outlier, nr_budget_explain, nr_strategy_suggestion, nr_ctr_story
+- Regressed: lowest_cpa_platform, worst_cpa_campaign, ctr_by_platform, nr_efficiency, nr_tiktok_video, nr_campaign_outlier, nr_budget_explain, nr_strategy_suggestion, nr_ctr_story
+- Fixed: cpa_by_platform, cpa_ranking, spend_last_7_days, p_roas_a, nr_platform_comparison, nr_forecast_explain
 
 ## Failures by error kind
 
 - BudgetExceeded: 1
+- JudgeError: 4
 
 ## Failed cases
 
-cpa_by_platform, cpa_ranking, campaigns_by_spend, cpc_by_platform, cpm_by_platform, spend_last_7_days, p_roas_a, nr_platform_comparison, nr_where_to_cut, nr_anomaly_explain, nr_forecast_explain, nr_where_to_start
+lowest_cpa_platform, worst_cpa_campaign, ctr_by_platform, campaigns_by_spend, cpc_by_platform, cpm_by_platform, nr_where_to_cut, nr_efficiency, nr_tiktok_video, nr_campaign_outlier, nr_anomaly_explain, nr_budget_explain, nr_where_to_start, nr_strategy_suggestion, nr_ctr_story
 
 ## How to read this
 
