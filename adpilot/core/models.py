@@ -22,12 +22,11 @@ from adpilot.core.guardrails import MODEL_RATE_LIMITER
 
 log = logging.getLogger(__name__)
 
-# Live probe of every tool-capable free model, 2026-09-23 (docs/models.md). openrouter/free is last in every chain:
+# From the live probe of 2026-09-23, minus the names OpenRouter no longer lists (2026-12-27, docs/models.md).
+# openrouter/free is last in every chain:
 # it routes to whichever free model is up.
 ROUTER = "openrouter/free"
 DEFAULT_AGENT_CHAIN = (
-    "inclusionai/ling-3.0-flash-fin:free",
-    "inclusionai/ling-3.0-flash-sante:free",
     "nvidia/nemotron-3.5-lightning:free",
     ROUTER,
 )

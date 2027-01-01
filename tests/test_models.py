@@ -21,11 +21,8 @@ def clean_env(monkeypatch):
 
 
 def test_defaults_are_the_measured_chain():
-    # Live probe of every tool-capable free model, 2026-09-23 (docs/models.md); openrouter/free is the last resort.
-    assert m.DEFAULT_AGENT_CHAIN == (
-        "inclusionai/ling-3.0-flash-fin:free", "inclusionai/ling-3.0-flash-sante:free",
-        "nvidia/nemotron-3.5-lightning:free", "openrouter/free",
-    )
+    # The 2026-09-23 probe minus the names OpenRouter no longer lists (docs/models.md); openrouter/free is the last resort.
+    assert m.DEFAULT_AGENT_CHAIN == ("nvidia/nemotron-3.5-lightning:free", "openrouter/free")
 
 
 def test_api_key_reads_the_agent_name(monkeypatch):

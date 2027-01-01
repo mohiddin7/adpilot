@@ -18,7 +18,7 @@ dependencies = [
   "requests>=2.32",
   "python-dotenv>=1.0",
   "pydantic-ai-slim[openrouter]>=2.43",
-  "duckdb>=1.5",
+  "duckdb>=1.5,<2",  # the SQL guardrail is checked against the 1.x tokenizer; 2.0 quotes names with backticks
   "pyyaml>=6",
   "pydantic-evals>=2.43",
 ]
