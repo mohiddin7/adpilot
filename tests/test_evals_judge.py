@@ -57,7 +57,7 @@ def test_legacy_judge_names_are_ignored_with_a_warning(caplog):
 def test_build_model_none_without_key():
     assert build_judge_model(judge_config({})) is None
     m = build_judge_model(judge_config({"JUDGE_LLM_BEARER_TOKEN": "k"}))
-    assert m is not None and "nex" in m.model_name
+    assert m is not None and m.model_name == "openrouter/free"
 
 
 def test_judge_answer_scores():
@@ -189,7 +189,7 @@ def test_default_chains_share_only_the_router():
 
 @pytest.mark.parametrize("env", [
     {"AGENT_LLM_MODELS": "x/shared:free", "JUDGE_LLM_MODELS": "x/shared:free"},
-    {"JUDGE_LLM_MODELS": "j/x:free,inclusionai/ling-3.0-flash-fin:free"},  # a default agent model
+    {"JUDGE_LLM_MODELS": "j/x:free,nvidia/nemotron-3.5-lightning:free"},  # a default agent model
     {"AGENT_LLM_MODELS": "x/shared:free", "JUDGE_LLM_MODELS": "x/shared"},  # same model, other spelling
 ])
 def test_a_judge_chain_sharing_an_agent_model_refuses_to_start(env):
@@ -203,14 +203,14 @@ def test_self_judged_verdict_is_discarded():
         return ModelResponse(parts=[ToolCallPart("final_result", {"grounded": True, "answers_question": True, "honest_caveats": True, "no_invented_numbers": True})])
 
     sink = MemorySink()
-    v = judge_answer(FunctionModel(fn, model_name="inclusionai/ling-3.0-flash-sante-20260901"), "q", "r", [], "a",
+    v = judge_answer(FunctionModel(fn, model_name="nvidia/nemotron-3.5-lightning-20260901"), "q", "r", [], "a",
                      audit=sink, agent_models=DEFAULT_AGENT_CHAIN)
-    assert v.reason == "judge_error: self-judged by inclusionai/ling-3.0-flash-sante-20260901" and v.score == 0
+    assert v.reason == "judge_error: self-judged by nvidia/nemotron-3.5-lightning-20260901" and v.score == 0
     assert sink.calls[-1].caveats[0].startswith("JudgeError: judge_error: self-judged")
     assert judge_answer(verdict_model(), "q", "r", [], "a", agent_models=DEFAULT_AGENT_CHAIN).score == 1.0
 
 
 def test_judge_sdk_retries_are_off_on_any_endpoint():
     for endpoint in ("https://openrouter.ai/api/v1", "https://x.example/v1"):
-        chain = build_judge_model(judge_config({"JUDGE_LLM_BEARER_TOKEN": "k", "JUDGE_LLM_ENDPOINT_URL": endpoint}))
+        chain = build_judge_model(judge_config({"JUDGE_LLM_BEARER_TOKEN": "k", "JUDGE_LLM_ENDPOINT_URL": endpoint, "JUDGE_LLM_MODELS": "a/x,b/y"}))
         assert all(x.client.max_retries == 0 for x in chain.models)

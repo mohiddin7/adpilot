@@ -38,16 +38,10 @@ from evals.cases import ACCURACY_FAMILIES, Expected, reference_rows
 from evals.evaluators import Factual
 from evals.task import Trace
 
-# Live probe of every tool-capable free model, 2026-09-23 (docs/models.md): 3/3 calibration agreement, fastest first.
-# None is in the agent's chain (judge_config enforces it). openrouter/free is in both: a verdict it routes to an agent
-# model is discarded in judge_answer.
-DEFAULT_JUDGE_CHAIN = (
-    "nex-agi/nex-n2.5-mini:free",
-    "dots-studio/dots-3-note-preview:free",
-    "cohere/north-mini-code:free",
-    "qwen/qwen3.8-27b:free",
-    ROUTER,
-)
+# OpenRouter no longer lists any of the four judges probed on 2026-09-23 (checked 2026-12-27, docs/models.md), so only
+# the router is left. A model added here must not be in the agent's chain (judge_config enforces it). openrouter/free is
+# in both: a verdict it routes to an agent model is discarded in judge_answer.
+DEFAULT_JUDGE_CHAIN = (ROUTER,)
 DEFAULT_ENDPOINT = "https://openrouter.ai/api/v1"
 JUDGE_RELIABLE_MIN = 0.8
 JUDGE_PASS_MIN = 0.75

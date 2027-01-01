@@ -8,13 +8,18 @@ policy and the same code (`adpilot/core/models.py`). They never share a model.
 
 | | Default chain | Override |
 |---|---|---|
-| Agent | `inclusionai/ling-3.0-flash-fin:free` → `inclusionai/ling-3.0-flash-sante:free` → `nvidia/nemotron-3.5-lightning:free` → `openrouter/free` | `AGENT_LLM_MODELS` |
-| Judge | `nex-agi/nex-n2.5-mini:free` → `dots-studio/dots-3-note-preview:free` → `cohere/north-mini-code:free` → `qwen/qwen3.8-27b:free` → `openrouter/free` | `JUDGE_LLM_MODELS` |
+| Agent | `nvidia/nemotron-3.5-lightning:free` → `openrouter/free` | `AGENT_LLM_MODELS` |
+| Judge | `openrouter/free` | `JUDGE_LLM_MODELS` |
 
 Each variable is a comma-separated list, tried in order: `AGENT_LLM_MODELS=a/x:free,b/y:free,openrouter/free`.
 If it's set, it replaces the whole default chain. If it's unset or empty, the chain in code is used; GitHub Actions
 passes an undefined repository variable as empty, so leaving it undefined means the defaults. One name means no
 fallback. The old split names (`*_TARGET_MODEL`, `*_FALLBACK_MODEL`) are ignored, with a warning.
+
+On 2026-12-27 I removed six names that OpenRouter no longer lists as free: `ling-3.0-flash-fin` and
+`ling-3.0-flash-sante` from the agent, and `nex-n2.5-mini`, `dots-3-note-preview`, `north-mini-code` and `qwen3.8-27b`
+from the judge. Calls to a missing name failed over to the next one, so this only skips calls that could not succeed.
+The judge now relies on the router until a new judge model is probed (see "Re-probing a model").
 
 The defaults come from a live probe on 2026-09-23. Every tool-capable free model was tried **alone** (no fallback)
 through the real `ask()` (3 questions) and `judge_answer()` (3 calibration items):
